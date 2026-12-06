@@ -2,6 +2,12 @@
 
 Frontend for **DecisionDesk**, a multi-tenant SaaS for recording team decisions. Next.js (App Router), TypeScript, Tailwind CSS. It talks to the [DecisionDesk API](https://github.com/Sajjadhosenshohan/Decision-desk-backend).
 
+## Live
+
+- App: https://decision-desk-frontend.vercel.app
+- API: https://decision-desk-backend.vercel.app/api/v1 (docs: Postman collection in the backend repo)
+- Demo sign-in buttons on the login page cover the Super Admin and the Free, Pro and Enterprise tenants.
+
 ## What it shows
 
 | Screen | Who | Notes |
