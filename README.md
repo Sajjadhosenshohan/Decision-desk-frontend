@@ -5,8 +5,32 @@ Frontend for **DecisionDesk**, a multi-tenant SaaS for recording team decisions.
 ## Live
 
 - App: https://decision-desk-frontend.vercel.app
-- API: https://decision-desk-backend.vercel.app/api/v1 (docs: Postman collection in the backend repo)
-- Demo sign-in buttons on the login page cover the Super Admin and the Free, Pro and Enterprise tenants.
+- API: https://decision-desk-backend.vercel.app/api/v1 (docs: Postman collection in the [backend repo](https://github.com/Sajjadhosenshohan/Decision-desk-backend))
+
+## What problem it solves
+
+Teams decide things in chat and meetings, then forget why. DecisionDesk is a shared log: each decision has a context, an outcome, an owner and a status. It runs as a multi-tenant SaaS, so many companies share one app and each sees only its own decisions, while the platform owner sells plans (Free, Pro, Enterprise) and controls which modules each plan includes.
+
+## Test accounts
+
+The login page has one-click buttons for these. All demo users share one password.
+
+| Role | Email | Password | Workspace and plan | What to look for |
+|---|---|---|---|---|
+| **Super Admin** | `superadmin@decisiondesk.dev` | `SuperAdmin-2027!` | Platform | *Tenants* and *Plans and features*. Switch a feature on or off per plan. *Open workspace* looks into a tenant read-only |
+| **Tenant Admin** | `admin@acme.test` | `Demo-2027-Pass` | Acme Corp, **Free** | Locked *Insights*, locked voting panel, disabled *Export CSV* |
+| Member | `member@acme.test` | `Demo-2027-Pass` | Acme Corp, **Free** | No *Team* page, cannot change status |
+| **Tenant Admin** | `admin@globex.test` | `Demo-2027-Pass` | Globex Ltd, **Pro** | Voting and *Insights* work, export locked, *Team* page |
+| Member | `member@globex.test` | `Demo-2027-Pass` | Globex Ltd, **Pro** | Can vote and see *Insights*, no admin controls |
+| **Tenant Admin** | `admin@initech.test` | `Demo-2027-Pass` | Initech, **Enterprise** | Everything, including *Export CSV* |
+| Member | `member@initech.test` | `Demo-2027-Pass` | Initech, **Enterprise** | Voting, insights and export, no admin controls |
+
+## Try it in 5 minutes
+
+1. Sign in as `admin@acme.test`, then `admin@globex.test`, then `admin@initech.test`. Watch the locks disappear as the plan grows.
+2. Sign in as `member@globex.test`: no *Team* page, no status or delete buttons.
+3. As Super Admin open *Plans and features* and switch **CSV export** on for **Pro**. As `admin@globex.test` (in another browser) the export button is now active, without signing in again. Switch it off again.
+4. As Super Admin open *Tenants*, choose **Open workspace** on Acme: read-only view with a banner.
 
 ## What it shows
 
